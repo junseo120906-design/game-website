@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Q&A 게시판 - Trash Hunter</title>
+    
+    <link rel="stylesheet" href="css/style.css"/>
+    <link rel="stylesheet" href="css/signup.css"/> <style>
+        /* 목록 스타일 간단히 추가 */
+        .board-list-container { max-width: 900px; margin: 60px auto; padding: 20px; }
+        .board-list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--dark, #1E3A2B); padding-bottom: 10px;}
+        .board-list-header h2 { font-size: 2rem; color: var(--brand-700, #155a22); }
+        .post-item { display: flex; justify-content: space-between; padding: 15px 10px; border-bottom: 1px solid #ddd; }
+        .post-item:hover { background-color: #f9f9f9; }
+        .post-title { font-weight: 600; color: var(--dark); text-decoration: none; }
+        .post-meta { font-size: 0.9rem; color: #555; }
+    </style>
+    <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo-link">
+                <img src="image/Logo.png" alt="TrashHunter Logo" class="logo-img">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="about.html">게임 소개</a></li>
+                <li><a href="index.html#ranking">경쟁 순위</a></li>
+                <li><a href="board.html">고객센터</a></li>
+            </ul>
+        <div class="auth-menu">
+            <div id="logged-out-menu">
+                <a href="signup.html" class="btn-signup">회원가입</a>
+                <a href="login.html" class="btn-login">로그인</a>
+        </div>
+
+        <div id="logged-in-menu" style="display: none; align-items: center;">
+            <span id="user-nickname-display" style="margin-right: 15px; font-weight: 600; color: var(--dark);"></span>
+        
+            <a href="#" id="logout-button" class="btn-login" style="border-color: var(--accent); color: var(--accent);">로그아웃</a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="board-list-container">
+            <div class="board-list-header">
+                <h2>Q&A 게시판</h2>
+                <a href="write_post.html" class="btn btn-primary" style="padding: 10px 20px;">
+                    📝 새 글 작성
+                </a>
+            </div>
+
+            <div id="board-post-list">
+                <div class="loading" style="text-align: center; padding: 50px;">
+                    게시글 목록을 불러오는 중...
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <footer class="site-footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Trash Hunter</h3>
+                <p>쓰레기를 분리수거하며 환경을 보호하는 게임</p>
+            </div>
+            <div class="footer-section">
+                <h4>고객센터</h4>
+                <p>이메일: contact@trashhunter.com</p>
+                <p>운영시간: 평일 10:00 ~ 18:00</p>
+            </div>
+            <div class="footer-section">
+                <h4>소셜</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon">📱</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📸</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Trash Hunter. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

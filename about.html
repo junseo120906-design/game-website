@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>게임 소개 - Trash Hunter</title>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo-link">
+                <img src="image/Logo.png" alt="TrashHunter Logo" class="logo-img">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="about.html">게임 소개</a></li>
+                <li><a href="index.html#ranking">경쟁 순위</a></li>
+                <li><a href="board.html">고객센터</a></li>
+            </ul>
+        <div class="auth-menu">
+            <div id="logged-out-menu">
+                <a href="signup.html" class="btn-signup">회원가입</a>
+                <a href="login.html" class="btn-login">로그인</a>
+        </div>
+
+        <div id="logged-in-menu" style="display: none; align-items: center;">
+            <span id="user-nickname-display" style="margin-right: 15px; font-weight: 600; color: var(--dark);"></span>
+        
+            <a href="#" id="logout-button" class="btn-login" style="border-color: var(--accent); color: var(--accent);">로그아웃</a>
+        </div>
+    </div>
+    </nav>
+  <main class="main-content">
+    <!-- About -->
+    <section class="about-hero hero">
+      <div class="hero-content">
+        <h1>게임 소개</h1>
+        <p>
+          이 게임은 한국으로 유학 온 외국인들이 기숙사 생활 중 겪는
+          <strong>분리수거의 어려움</strong>을 재미있게 해결할 수 있도록
+          만든 교육형 환경 게임입니다. 색상과 라벨을 기반으로
+          <em>플라스틱 / 종이 / 금속</em>을 구분해 올바른 통에 넣는
+          플레이를 통해 자연스럽게 한국의 분리배출 규칙을 익힐 수 있어요.
+        </p>
+        <div class="cta-buttons">
+          <a href="playnow.html" class="btn btn-primary">지금 플레이하기</a>
+          <a href="index.html#ranking" class="btn btn-secondary">랭킹 보기</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Trash Hunter</h3>
+        <p>외국인 유학생을 위한 분리수거 학습 게임</p>
+      </div>
+      <div class="footer-section">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#categories">카테고리</a></li>
+          <li><a href="playnow.html">플레이</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>문의</h4>
+        <p>contact@trashhunter.com</p>
+        <div class="social-links">
+          <a href="#" class="social-icon">📱</a>
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">📸</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Trash Hunter. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

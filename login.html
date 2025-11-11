@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>로그인 - Trash Hunter</title>
+    
+    <link rel="stylesheet" href="css/style.css"/>
+    
+    <link rel="stylesheet" href="css/signup.css"/>
+
+    <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo-link">
+                <img src="image/Logo.png" alt="TrashHunter Logo" class="logo-img">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="about.html">게임 소개</a></li>
+                <li><a href="index.html#ranking">경쟁 순위</a></li>
+                <li><a href="board.html">고객센터</a></li>
+            </ul>
+        <div class="auth-menu">
+            <div id="logged-out-menu">
+                <a href="signup.html" class="btn-signup">회원가입</a>
+                <a href="login.html" class="btn-login">로그인</a>
+        </div>
+
+        <div id="logged-in-menu" style="display: none; align-items: center;">
+            <span id="user-nickname-display" style="margin-right: 15px; font-weight: 600; color: var(--dark);"></span>
+        
+            <a href="#" id="logout-button" class="btn-login" style="border-color: var(--accent); color: var(--accent);">로그아웃</a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="auth-container">
+            
+            <h2>로그인</h2>
+            
+            <form id="login-form" class="auth-form">
+                
+                <div class="form-group">
+                    <label for="login-username">아이디</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">비밀번호</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">로그인</button>
+
+            </form>
+
+            <p id="login-message" class="form-message"></p>
+
+            <div class="auth-link">
+                <p>아직 회원이 아니신가요? <a href="signup.html">회원가입</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Trash Hunter</h3>
+                <p>쓰레기를 분리수거하며 환경을 보호하는 게임</p>
+            </div>
+            <div class="footer-section">
+                <h4>고객센터</h4>
+                <p>이메일: contact@trashhunter.com</p>
+                <p>운영시간: 평일 10:00 ~ 18:00</p>
+            </div>
+            <div class="footer-section">
+                <h4>소셜</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon">📱</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📸</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Trash Hunter. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

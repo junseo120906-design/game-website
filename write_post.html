@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>게시판 글쓰기 - Trash Hunter</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+  <style>
+    body{font-family:'Pretendard',sans-serif;background:#f8faf8;}
+    .write-container{max-width:800px;margin:80px auto;padding:40px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+    h1{text-align:center;color:#155a22;margin-bottom:32px;}
+    label{display:block;margin-top:16px;font-weight:700;color:#0f3b20;}
+    input[type="text"],textarea,select{width:100%;padding:10px 14px;margin-top:8px;border:1px solid #cdd5df;border-radius:8px;font:inherit;}
+    textarea{height:220px;resize:vertical;}
+    .btn-area{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;}
+    button{padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-weight:700;}
+    .btn-primary{background:#2e7d32;color:#fff;}
+    .btn-secondary{background:#e8f5e9;color:#155a22;}
+    .hint{color:#64748b;font-size:.9rem;margin-top:4px;}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo-link">
+        <img src="image/Logo.png" alt="TrashHunter Logo" class="logo-img">
+      </a>
+      <ul class="nav-menu">
+        <li><a href="about.html">게임 소개</a></li>
+        <li><a href="index.html#ranking">경쟁 순위</a></li>
+        <li><a href="board.html" class="active">고객센터</a></li>
+      </ul>
+      <div class="auth-menu">
+        <div id="logged-out-menu">
+          <a href="signup.html" class="btn-signup">회원가입</a>
+          <a href="login.html" class="btn-login">로그인</a>
+        </div>
+        <div id="logged-in-menu" style="display:none; align-items:center;">
+          <span id="user-nickname-display" style="margin-right:15px; font-weight:600; color:var(--dark);"></span>
+          <a href="#" id="logout-button" class="btn-login" style="border-color:var(--accent); color:var(--accent);">로그아웃</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content" style="padding-top:100px;">
+    <div class="write-container">
+      <h1>게시판 글쓰기</h1>
+      <form id="postForm">
+        <label for="title">제목</label>
+        <input type="text" id="title" name="title" placeholder="제목을 입력하세요" required maxlength="100" />
+        <div class="hint">최대 100자</div>
+
+        <label for="category">분류</label>
+        <select id="category" name="category" required>
+          <option value="">선택하세요</option>
+          <option value="qna">문의</option>
+          <option value="bug">버그 제보</option>
+          <option value="idea">아이디어 제안</option>
+          <option value="rule">지역 규정 제보</option>
+        </select>
+
+        <label for="content">내용</label>
+        <textarea id="content" name="content" placeholder="내용을 입력하세요" required maxlength="3000"></textarea>
+        
+        <div class="btn-area">
+          <a href="board.html" class="btn btn-secondary">목록</a>
+          <button type="submit" class="btn btn-primary">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Trash Hunter</h3>
+        <p>외국인 유학생을 위한 분리수거 학습 커뮤니티</p>
+      </div>
+      <div class="footer-section">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="board.html">게시판</a></li>
+          <li><a href="playnow.html">플레이</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>문의</h4>
+        <p>contact@trashhunter.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Trash Hunter. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 로컬 저장 키
+    const KEY = 'th_posts_v1';
+
+    function loadPosts(){
+      try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+      catch(e){ return []; }
+    }
+    function savePosts(arr){
+      localStorage.setItem(KEY, JSON.stringify(arr));
+    }
+
+    // 등록
+    document.getElementById('postForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const category = document.getElementById('category').value;
+      const content = document.getElementById('content').value.trim();
+      const nickname = document.getElementById('nickname').value.trim();
+
+      if(!title || !category || !content){
+        alert('제목/분류/내용을 입력해주세요.');
+        return;
+      }
+
+      const id = Date.now(); // 간단한 ID
+      const categoryLabel = ({
+        qna:'문의', bug:'버그 제보', idea:'아이디어 제안', rule:'지역 규정 제보'
+      })[category] || category;
+
+      const post = { id, title, category, categoryLabel, content, nickname, ts: Date.now() };
+
+      const list = loadPosts();
+      list.push(post);
+      savePosts(list);
+
+      alert('게시글이 등록되었습니다.');
+      location.href = 'board.html';
+    });
+
+    // (선택) board.html에서 프리뷰 요청 시 활용 가능
+    const previewId = sessionStorage.getItem('th_preview_id');
+    if (location.hash === '#preview' && previewId) {
+      const post = loadPosts().find(p => String(p.id) === previewId);
+      if (post) {
+        alert(`[미리보기]\n제목: ${post.title}\n\n${post.content}`);
+      }
+      sessionStorage.removeItem('th_preview_id');
+      history.replaceState({}, '', location.pathname); // 해시 제거
+    }
+
+    // === 서버 연동으로 바꿀 때 ===
+    // 1) 저장: fetch('/api/board/posts', { method:'POST', body: JSON.stringify({title, category, content, nickname}), headers:{'Content-Type':'application/json'} })
+    // 2) 목록: board.html에서 fetch('/api/board/posts')로 받아 렌더링
+  </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
